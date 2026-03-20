@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vano Baby — Hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; background: #0f0f0f; overflow-x: hidden; font-family: 'Syne', sans-serif; }
+
+/* ── HERO WRAPPER ── */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #0f0f0f;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url("./img/background_hero.png") center top / cover no-repeat;
+  opacity: 0.35;
+  z-index: 1;
+}
+
+/* ── LAYER 1 : Group_1 (strip artistes) — tout en bas ── */
+/* ── LAYER 2 : Group_2 (Vano Baby) ── */
+.layer-artist {
+  position: absolute;
+  inset: 0;
+  /* On ajoute "in oklab" ou "in oklch" pour une transition plus fluide */
+  background:
+    radial-gradient(circle at 45.18% 34.96% in oklab, rgba(15, 15, 15, 0.96), rgba(15, 15, 15, 0) 77%),
+    radial-gradient(circle at 97.2% 47.91% in oklab, rgba(238, 0, 0, 0.7), rgba(238, 0, 0, 0) 35%),
+    radial-gradient(circle at 8.98% 45.32% in oklab, rgba(238, 0, 0, 0.7), rgba(238, 0, 0, 0) 35%),
+    radial-gradient(circle at 50% 50% in oklab, rgba(15, 15, 15, 0.28), rgba(15, 15, 15, 0.74) 100%);
+  z-index: 2;
+}
+
+.layer-artist::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.1; /* Très léger */
+  pointer-events: none;
+  /* Image de grain très fin */
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  filter: contrast(150%) brightness(100%);
+  z-index: 1;
+}
+
+/* ── LAYER 3 : Gradient overlay ── */
+.layer-gradient {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  z-index: 3;
+}
+
+/* ── LAYER 4 : Fondu bas → noir ── */
+.layer-bottom-fade {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 45%;
+  background: linear-gradient(to top, #0f0f0f 0%, transparent 100%);
+  z-index: 4;
+}
+
+/* ── LAYER 5 : Contenu texte ── */
+.hero-content {
+  position: relative;
+  z-index: 6;
+  padding: 0 56px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.hero-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  
+  pointer-events: none;
+}
+
+.hero-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.38));
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #ee0000;
+  padding: 6px 16px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fff;
+  width: fit-content;
+  margin-bottom: 22px;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  animation: blink 1.6s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(.6)} }
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(68px, 11vw, 152px);
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  color: #f5f0eb;
+  margin-bottom: 6px;
+}
+.hero-title .red   { color: #ee0000; }
+.hero-title .ghost {
+  -webkit-text-stroke: 2px rgba(245,240,235,.55);
+  color: transparent;
+}
+
+.hero-sub {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(18px, 3.2vw, 44px);
+  color: rgba(245,240,235,.45);
+  letter-spacing: 0.08em;
+  
+}
+.hero-sub span { color: rgba(245,240,235,.85); }
+
+/* ── Bottom row ── */
+.hero-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.meta-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  color: rgba(245,240,235,.45);
+}
+.meta-line .lbl {
+  color: #ee0000;
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  width: 58px;
+  flex-shrink: 0;
+}
+.meta-line .val { color: #f5f0eb; }
+
+/* Countdown */
+.countdown-block { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+.cd-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  color: #ee0000;
+  text-transform: uppercase;
+}
+.countdown {
+  display: flex;
+  gap: 3px;
+  align-items: baseline;
+}
+.cd-unit { display: flex; flex-direction: column; align-items: center; min-width: 60px; }
+.cd-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(34px, 5vw, 66px);
+  line-height: 1;
+  color: #f5f0eb;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  padding: 3px 10px;
+  width: 100%;
+  text-align: center;
+}
+.cd-lbl {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+  color: rgba(245,240,235,.35);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.cd-sep {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(26px, 4vw, 50px);
+  color: #ee0000;
+  padding-bottom: 14px;
+}
+
+/* CTA */
+.hero-ctas { display: flex; gap: 14px; align-items: center; margin-top: 28px; flex-wrap: wrap; }
+.btn-main {
+  background: #ee0000;
+  color: #fff;
+  padding: 15px 34px;
+  font-family: 'Syne', sans-serif;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: background .2s, transform .2s;
+  border: none; cursor: pointer;
+}
+.btn-main:hover { background: #f5f0eb; color: #0f0f0f; transform: translateY(-2px); }
+.btn-sec {
+  background: transparent;
+  color: #f5f0eb;
+  padding: 14px 28px;
+  font-family: 'Syne', sans-serif;
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(245,240,235,.2);
+  transition: border-color .2s;
+  cursor: pointer;
+}
+.btn-sec:hover { border-color: #f5f0eb; }
+
+/* NAV */
+nav {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  padding: 22px 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.45rem;
+  letter-spacing: .1em;
+  color: #f5f0eb;
+}
+.nav-logo span { color: #ee0000; }
+.nav-links { display: flex; gap: 30px; list-style: none; }
+.nav-links a {
+  font-family: 'Space Mono', monospace;
+  font-size: .67rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(245,240,235,.5);
+  text-decoration: none;
+  transition: color .2s;
+}
+.nav-links a:hover { color: #ee0000; }
+.nav-pill {
+  background: #ee0000;
+  color: #fff;
+  padding: 9px 20px;
+  font-family: 'Space Mono', monospace;
+  font-size: .65rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background .2s;
+}
+.nav-pill:hover { background: #f5f0eb; color: #0f0f0f; }
+
+/* Scroll line */
+.scroll-hint {
+  position: absolute;
+  bottom: 28px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  z-index: 6;
+}
+.scroll-hint span {
+  font-family: 'Space Mono', monospace;
+  font-size: .52rem; letter-spacing: .2em; color: rgba(245,240,235,.25);
+  text-transform: uppercase; writing-mode: vertical-rl;
+}
+.scroll-line {
+  width: 1px; height: 44px;
+  background: linear-gradient(to bottom, #ee0000, transparent);
+  animation: s 2s ease-in-out infinite;
+}
+@keyframes s {
+  0%  { opacity: 0; transform: scaleY(0); transform-origin: top; }
+  50% { opacity: 1; transform: scaleY(1); }
+  100%{ opacity: 0; transform: scaleY(0); transform-origin: bottom; }
+}
+
+.guests-section {
+  position: relative;
+  overflow: hidden;
+  padding: 58px 0 70px;
+  /* background:
+    radial-gradient(circle at top left, rgba(238, 0, 0, 0.18), transparent 28%),
+    linear-gradient(180deg, #0f0f0f 0%, #120808 100%); */
+}
+
+.guests-header {
+  text-align: center;
+  margin-bottom: 34px;
+  padding: 0 20px;
+}
+
+.guests-label {
+  font-family: 'Space Mono', monospace;
+  font-size: .62rem;
+  letter-spacing: .28em;
+  color: #ee0000;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.guests-label::before,
+.guests-label::after {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: #ee0000;
+  opacity: .4;
+}
+
+.guests-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(32px, 5vw, 60px);
+  color: #f5f0eb;
+  letter-spacing: .05em;
+}
+
+.guests-title span { color: #ee0000; }
+
+.guests-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.guests-row {
+  position: relative;
+  overflow: hidden;
+  padding: 0 40px;
+}
+
+.guests-row::before,
+.guests-row::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 96px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.guests-row::before {
+  left: 0;
+  background: linear-gradient(to right, #0f0f0f, transparent);
+}
+
+.guests-row::after {
+  right: 0;
+  background: linear-gradient(to left, #0f0f0f, transparent);
+}
+
+.guests-track {
+  display: flex;
+  width: max-content;
+  gap: 26px;
+  padding: 10px 0;
+  animation: guests-scroll-left 30s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+.guests-row.reverse .guests-track {
+  animation-name: guests-scroll-right;
+}
+
+.guests-row:hover .guests-track {
+  animation-play-state: paused;
+}
+
+@keyframes guests-scroll-left {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes guests-scroll-right {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+.guest-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 210px;
+  padding: 10px 14px;
+  
+  border-radius: 999px;
+  
+  backdrop-filter: blur(8px);
+  flex-shrink: 0;
+  transition: transform .25s ease, border-color .25s ease, background .25s ease;
+}
+
+.guest-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(238, 0, 0, 0.45);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.guest-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.guest-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  transition: filter .25s ease, transform .25s ease;
+}
+
+.guest-card:hover .guest-avatar img {
+  filter: grayscale(0);
+  transform: scale(1.04);
+}
+
+.guest-card:hover .guest-avatar {
+  border-color: rgba(238, 0, 0, 0.6);
+}
+
+.guest-avatar.is-placeholder {
+  border-style: dashed;
+  opacity: .6;
+}
+
+.guest-initials {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  color: rgba(245, 240, 235, 0.64);
+  letter-spacing: .06em;
+}
+
+.guest-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.guest-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.35rem;
+  line-height: 1;
+  letter-spacing: .06em;
+  color: #f5f0eb;
+}
+
+.guest-role {
+  font-family: 'Space Mono', monospace;
+  font-size: .58rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 235, 0.44);
+}
+
+.histoire-section {
+  position: relative;
+  overflow: hidden;
+  padding: 82px 20px 110px;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(238, 0, 0, 0.16), transparent 24%),
+    linear-gradient(180deg, #090909 0%, #120808 100%);
+}
+
+.histoire-header {
+  text-align: center;
+  margin-bottom: 54px;
+}
+
+.histoire-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(44px, 7vw, 96px);
+  line-height: .9;
+  color: #f5f0eb;
+}
+
+.histoire-title .red { color: #ee0000; }
+
+.histoire-title .ghost {
+  -webkit-text-stroke: 1.5px rgba(245, 240, 235, 0.22);
+  color: transparent;
+}
+
+.histoire-sub {
+  max-width: 680px;
+  margin: 12px auto 0;
+  font-size: .92rem;
+  color: rgba(245, 240, 235, 0.44);
+}
+
+.story-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.story-map {
+  position: relative;
+  min-height: 1020px;
+}
+
+.story-path {
+  position: absolute;
+  inset: 60px 10px 0;
+  width: calc(100% - 20px);
+  height: 860px;
+  overflow: visible;
+}
+
+.story-path .road-shadow {
+  fill: none;
+  stroke: #220606;
+  stroke-width: 70;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.story-path .road-main {
+  fill: none;
+  stroke: #3a0909;
+  stroke-width: 54;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.story-path .road-outline {
+  fill: none;
+  stroke: rgba(238, 0, 0, 0.32);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.story-path .road-dash {
+  fill: none;
+  stroke: rgba(245, 240, 235, 0.28);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 10 12;
+}
+
+.story-step {
+  position: absolute;
+  width: 230px;
+  z-index: 1;
+}
+
+.story-step::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: -12px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ee0000;
+  box-shadow: 0 0 0 8px rgba(238, 0, 0, 0.08);
+}
+
+.story-step.step-1 { left: 0; top: 30px; }
+.story-step.step-2 { left: 250px; top: 0; }
+.story-step.step-3 { left: 515px; top: 42px; }
+.story-step.step-4 { left: 815px; top: 10px; }
+.story-step.step-5 { left: 760px; top: 360px; }
+.story-step.step-6 { left: 470px; top: 410px; }
+.story-step.step-7 { left: 150px; top: 380px; }
+.story-step.step-8 { left: 240px; top: 725px; }
+.story-step.step-9 { left: 580px; top: 690px; }
+
+.story-card {
+  position: relative;
+  padding: 14px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(10px);
+}
+
+.story-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 2px solid rgba(238, 0, 0, 0.5);
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, #230808, #120606);
+  margin-bottom: 12px;
+}
+
+.story-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.story-year {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 62px;
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #ee0000;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: .08em;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.story-step h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  line-height: .96;
+  letter-spacing: .04em;
+  color: #f5f0eb;
+  margin-bottom: 8px;
+}
+
+.story-step p {
+  font-size: .88rem;
+  line-height: 1.5;
+  color: rgba(245, 240, 235, 0.68);
+}
+
+.story-step.is-current .story-card {
+  border-color: rgba(238, 0, 0, 0.4);
+  background: linear-gradient(180deg, rgba(238, 0, 0, 0.12), rgba(255, 255, 255, 0.04));
+}
+
+.story-step.is-current .story-image {
+  border-color: #ee0000;
+  box-shadow: 0 0 0 10px rgba(238, 0, 0, 0.08);
+}
+
+.story-step.is-current .story-year {
+  background: #f5f0eb;
+  color: #0f0f0f;
+}
+
+.story-step.is-current::after {
+  content: 'Nous y sommes';
+  position: absolute;
+  left: -22px;
+  top: 118px;
+  transform: rotate(-14deg);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.35rem;
+  line-height: 1;
+  letter-spacing: .06em;
+  color: rgba(238, 0, 0, 0.86);
+}
+
+@media (max-width: 768px) {
+  .hero-bg { opacity: 1; }
+  nav { padding: 16px 20px; }
+  .nav-links { display: none; }
+  .hero-content { padding: 0 20px 28px; }
+  .hero-row { flex-direction: column; align-items: flex-start; }
+  .countdown-block { align-items: flex-start; }
+  .hero-visual img {
+    object-fit: cover;
+    height: 80%;
+  }
+  .guests-section {
+    padding: 44px 0 52px;
+  }
+  .guests-row::before,
+  .guests-row::after {
+    width: 32px;
+  }
+  .guests-row {
+    padding: 0 20px;
+  }
+  .guests-track {
+    gap: 16px;
+    padding: 8px 0;
+  }
+  .guest-card {
+    min-width: 180px;
+    padding: 8px 10px;
+    gap: 10px;
+  }
+  .guest-avatar {
+    width: 56px;
+    height: 56px;
+  }
+  .guest-name {
+    font-size: 1.1rem;
+  }
+  .histoire-section {
+    padding: 60px 20px 80px;
+  }
+  .story-map {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .story-path {
+    display: none;
+  }
+  .story-step {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+  }
+  .story-step::before,
+  .story-step.is-current::after {
+    display: none;
+  }
+  .story-card {
+    padding: 12px;
+    border-radius: 22px;
+  }
+  .story-step h3 {
+    font-size: 1.35rem;
+  }
+  .story-step p {
+    font-size: .84rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+
+  <div class="hero-bg"></div>
+
+  <!-- LAYER 1 : Vano Baby -->
+  <div class="layer-artist"></div>
+
+  <!-- LAYER 3 : gradient atmosphérique -->
+  <div class="layer-gradient"></div>
+
+  <!-- LAYER 3 : fondu bas -->
+  <div class="layer-bottom-fade"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">VANO <span>BABY</span></div>
+    <ul class="nav-links">
+      <li><a href="#">La Hype</a></li>
+      <li><a href="#">L'Artiste</a></li>
+      <li><a href="#">Tickets</a></li>
+      <li><a href="#">Accès</a></li>
+    </ul>
+    <a href="#" class="nav-pill">Réserver →</a>
+  </nav>
+
+  <!-- CONTENU -->
+  <div class="hero-content">
+    <div class="hero-badge">Concert Live — Édition Anniversaire</div>
+
+    <h1 class="hero-title">
+      <span class="red">10 ANS</span><br>
+      DU <span class="ghost">GANG</span>
+    </h1>
+    <p class="hero-sub"><span>Vano Baby</span> — La nuit qui change tout</p>
+
+    <div class="hero-row">
+      <div>
+       
+        <div class="hero-ctas">
+          <a href="#" class="btn-main">
+            Prendre mes places
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+              <path d="M3 7.5H12M8.5 4L12 7.5L8.5 11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#" class="btn-sec">Découvrir l'histoire</a>
+        </div>
+      </div>
+
+      <div class="countdown-block">
+        <div class="cd-label">Compte à rebours</div>
+        <div class="countdown">
+          <div class="cd-unit">
+            <div class="cd-num" id="cdj">00</div>
+            <div class="cd-lbl">Jours</div>
+          </div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit">
+            <div class="cd-num" id="cdh">00</div>
+            <div class="cd-lbl">Heures</div>
+          </div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit">
+            <div class="cd-num" id="cdm">00</div>
+            <div class="cd-lbl">Min</div>
+          </div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit">
+            <div class="cd-num" id="cds">00</div>
+            <div class="cd-lbl">Sec</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <img src="./img/hero_image.png" alt="Vano Baby au premier plan">
+  </div>
+
+
+</section>
+
+<section class="guests-section">
+  <div class="guests-header">
+    <div class="guests-label">Guests confirmes</div>
+    <h2 class="guests-title">ILS SERONT LA LE <span>04 AVRIL</span></h2>
+  </div>
+
+  <div class="guests-marquee">
+    <div class="guests-row">
+      <div class="guests-track">
+        <div class="guest-card">
+          <div class="guest-avatar">
+            <img src="./img/guest/fanicko.jpg" alt="Fanicko">
+          </div>
+          <div class="guest-meta">
+            <div class="guest-name">Fanicko</div>
+            <div class="guest-role">Invite confirme</div>
+          </div>
+        </div>
+        <div class="guest-card">
+          <div class="guest-avatar is-placeholder"><span class="guest-initials">?</span></div>
+          <div class="guest-meta">
+            <div class="guest-name">Surprise</div>
+            <div class="guest-role">Annonce a venir</div>
+          </div>
+        </div>
+        <div class="guest-card">
+          <div class="guest-avatar is-placeholder"><span class="guest-initials">VB</span></div>
+          <div class="guest-meta">
+            <div class="guest-name">Guest Prime</div>
+            <div class="guest-role">Line-up secret</div>
+          </div>
+        </div>
+        <div class="guest-card">
+          <div class="guest-avatar">
+            <img src="./img/guest/fanicko.jpg" alt="Fanicko">
+          </div>
+          <div class="guest-meta">
+            <div class="guest-name">Fanicko</div>
+            <div class="guest-role">Invite confirme</div>
+          </div>
+        </div>
+        <div class="guest-card">
+          <div class="guest-avatar is-placeholder"><span class="guest-initials">?</span></div>
+          <div class="guest-meta">
+            <div class="guest-name">Surprise</div>
+            <div class="guest-role">Annonce a venir</div>
+          </div>
+        </div>
+        <div class="guest-card">
+          <div class="guest-avatar is-placeholder"><span class="guest-initials">VB</span></div>
+          <div class="guest-meta">
+            <div class="guest-name">Guest Prime</div>
+            <div class="guest-role">Line-up secret</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guests-row reverse">
+      <div class="guests-track">
+        <div class="guest-card">
+          <div class="guest-avatar is-placeholder"><span class="guest-initials">GM</span></div>
+          <div class="guest-meta">
+            <div class="guest-name">Guest Mystic</div>
+            <div class="guest-role">Performance live</div>
+          </div>
+        </div>
+        <div class="guest-card">
+          <div class="guest-avatar">
+            <img src="./img/guest/fanicko.jpg" alt="Fanicko">
+          </div>
+          <div class="guest-meta">
+            <div class="guest-name">Fanicko</div>
+            <div class="guest-role">Invite confirme</div>
+          </div>
+        </div>
+        <div class="guest-card">
+          <div class="guest-avatar is-placeholder"><span class="guest-initials">LX</span></div>
+          <div class="guest-meta">
+            <div class="guest-name">Legend X</div>
+            <div class="guest-role">Feat exclusif</div>
+          </div>
+        </div>
+        <div class="guest-card">
+          <div class="guest-avatar is-placeholder"><span class="guest-initials">GM</span></div>
+          <div class="guest-meta">
+            <div class="guest-name">Guest Mystic</div>
+            <div class="guest-role">Performance live</div>
+          </div>
+        </div>
+        <div class="guest-card">
+          <div class="guest-avatar">
+            <img src="./img/guest/fanicko.jpg" alt="Fanicko">
+          </div>
+          <div class="guest-meta">
+            <div class="guest-name">Fanicko</div>
+            <div class="guest-role">Invite confirme</div>
+          </div>
+        </div>
+        <div class="guest-card">
+          <div class="guest-avatar is-placeholder"><span class="guest-initials">LX</span></div>
+          <div class="guest-meta">
+            <div class="guest-name">Legend X</div>
+            <div class="guest-role">Feat exclusif</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guests-row">
+      <div class="guests-track">
+        <div class="guest-card">
+          <div class="guest-avatar is-placeholder"><span class="guest-initials">SK</span></div>
+          <div class="guest-meta">
+            <div class="guest-name">Special K</div>
+            <div class="guest-role">Set surprise</div>
+          </div>
+        </div>
+        <div class="guest-card">
+          <div class="guest-avatar is-placeholder"><span class="guest-initials">?</span></div>
+          <div class="guest-meta">
+            <div class="guest-name">Reveal Soon</div>
+            <div class="guest-role">Annonce a venir</div>
+          </div>
+        </div>
+        <div class="guest-card">
+          <div class="guest-avatar">
+            <img src="./img/guest/fanicko.jpg" alt="Fanicko">
+          </div>
+          <div class="guest-meta">
+            <div class="guest-name">Fanicko</div>
+            <div class="guest-role">Invite confirme</div>
+          </div>
+        </div>
+        <div class="guest-card">
+          <div class="guest-avatar is-placeholder"><span class="guest-initials">SK</span></div>
+          <div class="guest-meta">
+            <div class="guest-name">Special K</div>
+            <div class="guest-role">Set surprise</div>
+          </div>
+        </div>
+        <div class="guest-card">
+          <div class="guest-avatar is-placeholder"><span class="guest-initials">?</span></div>
+          <div class="guest-meta">
+            <div class="guest-name">Reveal Soon</div>
+            <div class="guest-role">Annonce a venir</div>
+          </div>
+        </div>
+        <div class="guest-card">
+          <div class="guest-avatar">
+            <img src="./img/guest/fanicko.jpg" alt="Fanicko">
+          </div>
+          <div class="guest-meta">
+            <div class="guest-name">Fanicko</div>
+            <div class="guest-role">Invite confirme</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="histoire-section">
+  <div class="histoire-header">
+    <div class="section-label">L'Artiste &amp; L'Histoire</div>
+    <h2 class="histoire-title"><span class="red">10 ANS</span> DU <span class="ghost">GANG</span></h2>
+    <p class="histoire-sub">Une histoire racontee par etapes, avec des images, des moments forts et la montee en puissance de Vano Baby jusqu'au grand rendez-vous du 04 avril 2026.</p>
+  </div>
+
+  <div class="story-shell">
+    <div class="story-map">
+      <svg class="story-path" viewBox="0 0 1180 860" aria-hidden="true">
+        <path class="road-shadow" d="M 70 130 H 1015 C 1080 130 1100 150 1100 215 V 305 C 1100 360 1080 390 1010 390 H 150 C 85 390 60 415 60 485 V 600 C 60 665 85 700 150 700 H 1020" />
+        <path class="road-main" d="M 70 130 H 1015 C 1080 130 1100 150 1100 215 V 305 C 1100 360 1080 390 1010 390 H 150 C 85 390 60 415 60 485 V 600 C 60 665 85 700 150 700 H 1020" />
+        <path class="road-outline" d="M 70 130 H 1015 C 1080 130 1100 150 1100 215 V 305 C 1100 360 1080 390 1010 390 H 150 C 85 390 60 415 60 485 V 600 C 60 665 85 700 150 700 H 1020" />
+        <path class="road-dash" d="M 70 130 H 1015 C 1080 130 1100 150 1100 215 V 305 C 1100 360 1080 390 1010 390 H 150 C 85 390 60 415 60 485 V 600 C 60 665 85 700 150 700 H 1020" />
+      </svg>
+
+      <article class="story-step step-1">
+        <div class="story-card">
+          <div class="story-image">
+            <img src="./img/background_hero.png" alt="Debut du parcours de Vano Baby">
+          </div>
+          <div class="story-year">2016</div>
+          <h3>Le gang prend vie</h3>
+          <p>Les premieres apparitions installent une voix, une attitude et une energie qui commencent deja a marquer la scene.</p>
+        </div>
+      </article>
+
+      <article class="story-step step-2">
+        <div class="story-card">
+          <div class="story-image">
+            <img src="./img/hero_image.png" alt="Premieres scenes de Vano Baby">
+          </div>
+          <div class="story-year">2017</div>
+          <h3>Premieres scenes</h3>
+          <p>Le public decouvre une presence forte sur scene, avec un style direct et des performances qui accrochent.</p>
+        </div>
+      </article>
+
+      <article class="story-step step-3">
+        <div class="story-card">
+          <div class="story-image">
+            <img src="./img/guest/fanicko.jpg" alt="Montee en puissance de Vano Baby">
+          </div>
+          <div class="story-year">2018</div>
+          <h3>Les titres s'imposent</h3>
+          <p>Les morceaux circulent, la base de fans grossit et l'identite artistique commence a devenir incontournable.</p>
+        </div>
+      </article>
+
+      <article class="story-step step-4">
+        <div class="story-card">
+          <div class="story-image">
+            <img src="./img/background_hero.png" alt="Expansion de la carriere de Vano Baby">
+          </div>
+          <div class="story-year">2019</div>
+          <h3>Le rayonnement s'elargit</h3>
+          <p>Les collaborations, les passages remarques et la notoriete installent Vano Baby dans une autre dimension.</p>
+        </div>
+      </article>
+
+      <article class="story-step step-5">
+        <div class="story-card">
+          <div class="story-image">
+            <img src="./img/hero_image.png" alt="Nouvelle etape artistique de Vano Baby">
+          </div>
+          <div class="story-year">2021</div>
+          <h3>Un nouveau souffle</h3>
+          <p>Le son evolue, les visuels se renforcent et chaque sortie affirme un univers plus ambitieux et plus mature.</p>
+        </div>
+      </article>
+
+      <article class="story-step step-6">
+        <div class="story-card">
+          <div class="story-image">
+            <img src="./img/guest/fanicko.jpg" alt="Reconnaissance du parcours de Vano Baby">
+          </div>
+          <div class="story-year">2022</div>
+          <h3>La reconnaissance</h3>
+          <p>Le parcours prend une autre ampleur et les moments forts s'enchainent avec une vraie reconnaissance populaire.</p>
+        </div>
+      </article>
+
+      <article class="story-step step-7">
+        <div class="story-card">
+          <div class="story-image">
+            <img src="./img/background_hero.png" alt="Preparation du grand rendez-vous de Vano Baby">
+          </div>
+          <div class="story-year">2024</div>
+          <h3>Vers le grand rendez-vous</h3>
+          <p>Les projets se multiplient, l'histoire se consolide et l'idee d'un evenement majeur prend forme.</p>
+        </div>
+      </article>
+
+      <article class="story-step step-8">
+        <div class="story-card">
+          <div class="story-image">
+            <img src="./img/hero_image.png" alt="L'annee decisive de Vano Baby">
+          </div>
+          <div class="story-year">2025</div>
+          <h3>L'annee decisive</h3>
+          <p>Tout converge vers une celebration a grande echelle, pensee comme un moment fort pour les fans et le parcours.</p>
+        </div>
+      </article>
+
+      <article class="story-step step-9 is-current">
+        <div class="story-card">
+          <div class="story-image">
+            <img src="./img/hero_image.png" alt="Le grand soir de Vano Baby le 04 avril 2026">
+          </div>
+          <div class="story-year">2026</div>
+          <h3>Le grand soir</h3>
+          <p>Le 04 avril 2026 devient le point culminant de cette decennie: un concert-manifeste pour celebrer 10 ans du gang.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+function tick() {
+  const diff = new Date('2026-04-04T16:00:00') - new Date();
+  if (diff <= 0) return;
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cdj').textContent = String(d).padStart(2,'0');
+  document.getElementById('cdh').textContent = String(h).padStart(2,'0');
+  document.getElementById('cdm').textContent = String(m).padStart(2,'0');
+  document.getElementById('cds').textContent = String(s).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
